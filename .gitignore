@@ -1,0 +1,42 @@
+# Environment & secrets (never commit real .env files to public repo)
+.env
+backend/.env
+frontend/.env
+*.local
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/vendor/
+backend/node_modules/
+
+# Build outputs
+frontend/dist/
+frontend/dist-ssr/
+backend/public/build/
+backend/public/hot
+backend/public/storage
+
+# Local databases & runtime storage
+backend/database/database.sqlite
+backend/database/database.sqlite-*
+backend/storage/logs/*.log
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*.php
+backend/storage/app/public/listings/*
+!backend/storage/app/public/listings/.gitkeep
+
+# Python & AI MLOps runtime snapshots
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+ai-service/app/models/snapshots/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

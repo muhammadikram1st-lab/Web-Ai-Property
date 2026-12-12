@@ -1,0 +1,30 @@
+{
+  "dataset": {
+    "total_scraped_listings": 7888,
+    "clean_training_samples": 7612,
+    "train_samples": 6089,
+    "test_samples": 1523,
+    "total_poi_points": 11267,
+    "poi_categories": 12,
+    "variable_groups": 18,
+    "engineered_features": 68
+  },
+  "xgboost_regressor": {
+    "author": "Muhammad Ikram (41523010113)",
+    "run_id": "percobaan_ke_6_2026-12-09_11-34-21",
+    "monotone_constraints": true,
+    "r2_idr": 0.8847,
+    "r2_log": 0.9277,
+    "rmse_idr": 4456410339,
+    "mae_idr": 1982591943,
+    "mape_pct": 22.84,
+    "median_ape_pct": 15.56,
+    "n_features": 68
+  },
+  "knn_classifier": {
+    "author": "Kia Restu Nugraha (41523010117)",
+    "accuracy_pct": 90.47,
+    "macro_f1": 0.9072,
+    "n_samples": 2360
+  }
+}
