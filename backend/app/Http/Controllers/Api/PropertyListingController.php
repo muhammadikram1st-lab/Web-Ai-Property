@@ -80,7 +80,7 @@ class PropertyListingController extends Controller
         }
 
         $limit = min(100, max(6, (int)$request->input('limit', 12)));
-        $listings = $query->orderBy('id', 'asc')->limit($limit)->get();
+        $listings = $query->orderBy('id', 'desc')->limit($limit)->get();
 
         $ppm2List = [];
         foreach ($listings as $l) {
@@ -142,8 +142,8 @@ class PropertyListingController extends Controller
         }
         usort($districtOptions, fn($a, $b) => $b['listing_count'] <=> $a['listing_count']);
 
-        // Filter target subset
-        $filteredQuery = PropertyListing::query();
+        // Filter target subset (public approved only, newest first so newly approved listings appear at top!)
+        $filteredQuery = PropertyListing::publicActive()->orderBy('id', 'desc');
         if ($city) {
             $filteredQuery->where('city_name', 'like', '%' . $city . '%');
         }

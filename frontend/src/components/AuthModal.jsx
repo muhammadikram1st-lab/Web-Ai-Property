@@ -186,8 +186,8 @@ export default function AuthModal({
             <h2 className="text-lg font-bold tracking-tight">
               {mode === 'login'
                 ? en
-                  ? 'Sign in to ValuasiProperti'
-                  : 'Masuk ke ValuasiProperti'
+                  ? 'Sign in to GEOVAL'
+                  : 'Masuk ke GEOVAL'
                 : en
                 ? 'Create an Account'
                 : 'Buat Akun Baru'}

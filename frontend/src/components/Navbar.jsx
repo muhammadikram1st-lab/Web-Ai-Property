@@ -82,23 +82,16 @@ export default function Navbar({
           >
             <img
               src="/logo.png"
-              alt="ValuasiProperti Jakarta"
+              alt="GEOVAL DKI Jakarta"
               className="w-9 h-9 object-contain transition-transform group-hover:scale-105"
             />
             <div className="leading-none">
               <span
-                className={`font-bold tracking-tight text-[17px] block transition-colors duration-500 ${
+                className={`font-bold tracking-tight text-[20px] block transition-colors duration-500 ${
                   isNight ? 'text-white' : 'text-slate-900'
                 }`}
               >
-                Valuasi<span className={isNight ? 'text-violet-400' : 'text-violet-700'}>Properti</span>
-              </span>
-              <span
-                className={`text-[11px] font-normal tracking-normal mt-0.5 block transition-colors duration-500 ${
-                  isNight ? 'text-slate-400' : 'text-slate-500'
-                }`}
-              >
-                DKI Jakarta
+                GEO<span className={isNight ? 'text-violet-400' : 'text-violet-700'}>VAL</span>
               </span>
             </div>
           </button>

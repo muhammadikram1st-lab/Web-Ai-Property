@@ -199,6 +199,20 @@ def promote_version(payload: PromoteModelRequest):
         raise HTTPException(status_code=500, detail=f"Promote error: {str(e)}")
 
 
+@router.delete("/model/versions/{version_tag}")
+def delete_version(version_tag: str):
+    try:
+        result = mlops_manager.delete_snapshot(version_tag)
+        return {
+            "status": "success",
+            "data": result,
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Delete error: {str(e)}")
+
+
 @router.get("/datasets/download")
 def download_dataset(type: str = "baseline"):
     mlops_manager.ensure_baseline_snapshot()

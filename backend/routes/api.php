@@ -49,6 +49,7 @@ Route::middleware(['auth:sanctum', 'admin'])->prefix('admin')->group(function ()
     Route::post('/ml/evaluate', [AdminMlopsController::class, 'evaluateNewData']);
     Route::post('/ml/retrain', [AdminMlopsController::class, 'retrain']);
     Route::post('/ml/promote', [AdminMlopsController::class, 'promote']);
+    Route::delete('/ml/versions/{versionTag}', [AdminMlopsController::class, 'deleteVersion']);
 
     Route::post('/datasets/snapshots', [AdminMlopsController::class, 'createManualSnapshot']);
     Route::get('/datasets/export', [AdminMlopsController::class, 'exportDataset']);

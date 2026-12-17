@@ -252,10 +252,10 @@ export default function AdminDashboardTab({
       {/* PMS Brand Header */}
       <div className={`h-16 px-5 border-b flex items-center justify-between shrink-0 ${isNight ? 'border-slate-800/90' : 'border-slate-200'}`}>
         <div className="flex items-center gap-2.5">
-          <img src="/logo.png" alt="ValuasiProperti" className="w-8 h-8 object-contain" />
+          <img src="/logo.png" alt="GEOVAL" className="w-8 h-8 object-contain" />
           <div className="leading-none">
             <span className="font-bold text-sm tracking-tight block">
-              Valuasi<span className={isNight ? 'text-violet-400' : 'text-violet-700'}>Properti</span>
+              GEO<span className={isNight ? 'text-violet-400' : 'text-violet-700'}>VAL</span>
             </span>
             <span className={`text-[10px] font-semibold uppercase tracking-widest mt-0.5 block ${mutedText}`}>
               PMS Console

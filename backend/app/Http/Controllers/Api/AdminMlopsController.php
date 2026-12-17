@@ -225,6 +225,40 @@ class AdminMlopsController extends Controller
         }
     }
 
+    public function deleteVersion(string $versionTag): JsonResponse
+    {
+        $tag = trim($versionTag);
+        if ($tag === '' || $tag === 'v1.0_original') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Versi baseline v1.0_original tidak dapat dihapus.',
+            ], 422);
+        }
+
+        try {
+            $resp = Http::timeout(20)->delete($this->aiBaseUrl() . '/api/v1/model/versions/' . urlencode($tag));
+            if (! $resp->ok()) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => $resp->json('detail') ?? 'Gagal menghapus artefak model dari AI Service.',
+                ], $resp->status() === 400 ? 422 : 502);
+            }
+
+            ModelTrainingRun::where('version_tag', $tag)->delete();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => "Versi model {$tag} berhasil dihapus dari riwayat dan penyimpanan.",
+                'data' => $resp->json('data'),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Gagal menghubungi AI Service saat menghapus versi model.',
+            ], 502);
+        }
+    }
+
     public function createManualSnapshot(Request $request): JsonResponse
     {
         $notes = trim((string) $request->input('notes', 'Backup snapshot manual oleh Administrator'));

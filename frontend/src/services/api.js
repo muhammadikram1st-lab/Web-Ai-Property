@@ -341,6 +341,18 @@ export async function promoteAdminModel(versionTag) {
   return json;
 }
 
+export async function deleteAdminModelVersion(versionTag) {
+  const res = await fetch(`${API_BASE}/admin/ml/versions/${encodeURIComponent(versionTag)}`, {
+    method: 'DELETE',
+    headers: buildAuthHeaders(),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(json.message || 'Gagal menghapus versi model.');
+  }
+  return json;
+}
+
 export async function createAdminDatasetSnapshot(notes = '') {
   const res = await fetch(`${API_BASE}/admin/datasets/snapshots`, {
     method: 'POST',

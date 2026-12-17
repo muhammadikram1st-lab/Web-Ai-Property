@@ -304,14 +304,14 @@ export default function App() {
             {/* Col 1: Brand & Overview */}
             <div className="lg:col-span-5 space-y-4">
               <div className="flex items-center gap-3">
-                <img src="/logo.png" alt="ValuasiProperti Jakarta" className="w-9 h-9 object-contain" />
+                <img src="/logo.png" alt="GEOVAL Jakarta" className="w-9 h-9 object-contain" />
                 <div>
                   <span
                     className={`font-bold text-base block leading-none ${
                       isNight ? 'text-white' : 'text-slate-900'
                     }`}
                   >
-                    Valuasi<span className={isNight ? 'text-violet-400' : 'text-violet-700'}>Properti</span>
+                    GEO<span className={isNight ? 'text-violet-400' : 'text-violet-700'}>VAL</span>
                   </span>
                   <span className="text-[11px] text-slate-500 mt-0.5 block">
                     Platform Estimasi Nilai Hunian DKI Jakarta
@@ -407,7 +407,7 @@ export default function App() {
             <div>
               &copy; 2026{' '}
               <span className={`font-semibold ${isNight ? 'text-slate-300' : 'text-slate-700'}`}>
-                ValuasiProperti DKI Jakarta
+                GEOVAL DKI Jakarta
               </span>
               . All rights reserved.
             </div>

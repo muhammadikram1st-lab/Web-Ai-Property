@@ -239,7 +239,7 @@ export default function ComparableListings({
                   {item.contact_whatsapp && (
                     <a
                       href={`https://wa.me/${String(item.contact_whatsapp).replace(/\D+/g, '')}?text=${encodeURIComponent(
-                        `Halo, saya tertarik dengan iklan rumah "${item.title}" di Kec. ${item.district_name} pada ValuasiProperti Jakarta.`
+                        `Halo, saya tertarik dengan iklan rumah "${item.title}" di Kec. ${item.district_name} pada GEOVAL Jakarta.`
                       )}`}
                       target="_blank"
                       rel="noreferrer"

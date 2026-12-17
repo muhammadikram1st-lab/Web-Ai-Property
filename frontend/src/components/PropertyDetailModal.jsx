@@ -25,8 +25,8 @@ function buildWhatsappHref(phone, item, en = false) {
   if (!digits) return null;
   const intl = digits.startsWith('0') ? `62${digits.slice(1)}` : digits.startsWith('8') ? `62${digits}` : digits;
   const msg = en
-    ? `Hello, I saw your property listing "${item.title}" in ${item.district_name} (${item.price_display || formatRupiah(item.price)}) on ValuasiProperti Jakarta. Is it still available?`
-    : `Halo, saya melihat iklan rumah "${item.title}" di Kec. ${item.district_name} (${item.price_display || formatRupiah(item.price)}) di ValuasiProperti Jakarta. Apakah rumah ini masih tersedia?`;
+    ? `Hello, I saw your property listing "${item.title}" in ${item.district_name} (${item.price_display || formatRupiah(item.price)}) on GEOVAL Jakarta. Is it still available?`
+    : `Halo, saya melihat iklan rumah "${item.title}" di Kec. ${item.district_name} (${item.price_display || formatRupiah(item.price)}) di GEOVAL Jakarta. Apakah rumah ini masih tersedia?`;
   return `https://wa.me/${intl}?text=${encodeURIComponent(msg)}`;
 }
 

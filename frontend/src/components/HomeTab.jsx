@@ -170,7 +170,7 @@ export default function HomeTab({ setActiveTab, lang = 'id', isNight = false, t 
         </div>
       </section>
 
-      {/* ===== ADEGAN 1: INTERLUDE JAKARTA ===== */}
+      {/* ===== ADEGAN 1: INTERLUDE GEOVAL ===== */}
       <section className={`${baseScene} ${sceneStyle(1)} flex items-center justify-center px-6`}>
         <span
           aria-hidden="true"
@@ -181,7 +181,7 @@ export default function HomeTab({ setActiveTab, lang = 'id', isNight = false, t 
             WebkitTextStroke: isNight ? '1.5px rgba(255,255,255,0.12)' : '1.5px rgba(109,40,217,0.15)',
           }}
         >
-          JAKARTA
+          GEOVAL
         </span>
         <div className="relative z-10 text-center max-w-3xl space-y-6">
           <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-[11px] font-semibold tracking-[0.22em] uppercase ${isNight ? 'border-white/15 bg-white/5 text-violet-300' : 'border-violet-200 bg-white/80 text-violet-700'}`}>
@@ -341,7 +341,7 @@ export default function HomeTab({ setActiveTab, lang = 'id', isNight = false, t 
               {t.hero.cta_learn}
             </button>
           </div>
-          <p className={`pt-8 text-xs ${isNight ? 'text-slate-600' : 'text-slate-400'}`}>© 2026 ValuasiProperti DKI Jakarta • Referensi estimasi pasar, bukan dokumen appraisal resmi KJPP.</p>
+          <p className={`pt-8 text-xs ${isNight ? 'text-slate-600' : 'text-slate-400'}`}>© 2026 GEOVAL DKI Jakarta • Referensi estimasi pasar, bukan dokumen appraisal resmi KJPP.</p>
         </div>
       </section>
 

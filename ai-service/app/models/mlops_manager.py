@@ -403,6 +403,32 @@ def promote_snapshot(version_tag: str) -> dict[str, Any]:
     return get_active_model_status()
 
 
+def delete_snapshot(version_tag: str) -> dict[str, Any]:
+    """Deletes a non-active, non-immutable candidate or archive snapshot folder safely."""
+    ensure_baseline_snapshot()
+    clean_tag = os.path.basename(str(version_tag or "").strip())
+    if not clean_tag or clean_tag != version_tag:
+        raise ValueError("Format version_tag tidak valid.")
+    if clean_tag == BASELINE_TAG:
+        raise ValueError("Versi baseline v1.0_original bersifat immutable dan tidak dapat dihapus.")
+
+    active_tag = get_active_model_status().get("active_version")
+    if clean_tag == active_tag:
+        raise ValueError("Model yang sedang aktif di produksi tidak dapat dihapus. Aktifkan versi lain terlebih dahulu.")
+
+    snap_dir = os.path.join(SNAPSHOTS_DIR, clean_tag)
+    deleted_disk = False
+    if os.path.isdir(snap_dir):
+        shutil.rmtree(snap_dir)
+        deleted_disk = True
+
+    return {
+        "version_tag": clean_tag,
+        "deleted_disk": deleted_disk,
+        "snapshots": list_snapshots(),
+    }
+
+
 def list_snapshots() -> list[dict[str, Any]]:
     ensure_baseline_snapshot()
     active_tag = (model_runner.model_meta or {}).get("version_tag", BASELINE_TAG)
